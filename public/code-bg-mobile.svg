@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="3600">
+  <rect width="100%" height="100%" fill="rgba(5,7,20,0.95)" />
+  <style>
+    <![CDATA[
+      text { font-family: 'Fira Code', monospace; font-size: 14px; font-weight: 500; }
+    ]]>
+  </style>
+
+  <text>
+    <!-- JAVASCRIPT -->
+    <tspan x="25" y="35" fill="#f472b6">// JAVASCRIPT</tspan>
+    <tspan x="25" y="55" fill="#569cd6">for</tspan><tspan x="49" y="55" fill="#d4d4d4"> (</tspan><tspan x="57" y="55" fill="#569cd6">let</tspan><tspan x="81" y="55" fill="#d4d4d4"> i = </tspan><tspan x="113" y="55" fill="#b5cea8">0</tspan><tspan x="129" y="55" fill="#d4d4d4">; i </tspan><tspan x="153" y="55" fill="#d7ba7d">&lt;</tspan><tspan x="169" y="55" fill="#d4d4d4"> </tspan><tspan x="177" y="55" fill="#b5cea8">10</tspan><tspan x="201" y="55" fill="#d4d4d4">; i</tspan><tspan x="217" y="55" fill="#d7ba7d">++</tspan><tspan x="241" y="55" fill="#d4d4d4">) { }</tspan>
+
+    <tspan x="25" y="82" fill="#569cd6">while</tspan><tspan x="65" y="82" fill="#d4d4d4"> (count </tspan><tspan x="121" y="82" fill="#d7ba7d">&lt;</tspan><tspan x="137" y="82" fill="#d4d4d4"> </tspan><tspan x="145" y="82" fill="#b5cea8">100</tspan><tspan x="177" y="82" fill="#d4d4d4">) { count</tspan><tspan x="241" y="82" fill="#d7ba7d">++</tspan><tspan x="265" y="82" fill="#d4d4d4">; }</tspan>
+
+    <tspan x="25" y="109" fill="#569cd6">const</tspan><tspan x="57" y="109" fill="#d4d4d4"> result = arr.map(x </tspan><tspan x="169" y="109" fill="#d7ba7d">=&gt;</tspan><tspan x="193" y="109" fill="#d4d4d4"> x </tspan><tspan x="217" y="109" fill="#d7ba7d">*</tspan><tspan x="233" y="109" fill="#d4d4d4"> </tspan><tspan x="241" y="109" fill="#b5cea8">2</tspan><tspan x="257" y="109" fill="#d4d4d4">);</tspan>
+
+    <tspan x="25" y="136" fill="#569cd6">if</tspan><tspan x="41" y="136" fill="#d4d4d4"> (status </tspan><tspan x="113" y="136" fill="#d7ba7d">===</tspan><tspan x="137" y="136" fill="#ce9178"> "active"</tspan><tspan x="217" y="136" fill="#d4d4d4">) { enable(); }</tspan>
+
+    <!-- TYPESCRIPT -->
+    <tspan x="25" y="177" fill="#f472b6">// TYPESCRIPT</tspan>
+    <tspan x="25" y="204" fill="#569cd6">interface</tspan><tspan x="73" y="204" fill="#4ec9b0"> User</tspan><tspan x="121" y="204" fill="#d4d4d4"> {</tspan>
+    <tspan x="25" y="231" fill="#d4d4d4">  id</tspan><tspan x="57" y="231" fill="#d7ba7d">:</tspan><tspan x="73" y="231" fill="#569cd6"> number</tspan><tspan x="121" y="231" fill="#d4d4d4">;</tspan>
+    <tspan x="25" y="258" fill="#d4d4d4">  name</tspan><tspan x="65" y="258" fill="#d7ba7d">:</tspan><tspan x="81" y="258" fill="#569cd6"> string</tspan><tspan x="137" y="258" fill="#d4d4d4">;</tspan>
+    <tspan x="25" y="285" fill="#d4d4d4">}</tspan>
+
+    <tspan x="25" y="326" fill="#569cd6">type</tspan><tspan x="57" y="326" fill="#4ec9b0"> Status</tspan><tspan x="121" y="326" fill="#d7ba7d">=</tspan><tspan x="137" y="326" fill="#ce9178"> "active"</tspan><tspan x="217" y="326" fill="#d7ba7d">|</tspan><tspan x="233" y="326" fill="#ce9178"> "inactive"</tspan><tspan x="313" y="326" fill="#d4d4d4">;</tspan>
+
+    <!-- PHP -->
+    <tspan x="25" y="367" fill="#f472b6">// PHP</tspan>
+    <tspan x="25" y="394" fill="#d7ba7d">&lt;?php</tspan>
+
+    <tspan x="25" y="421" fill="#569cd6">foreach</tspan><tspan x="65" y="421" fill="#d4d4d4"> (</tspan><tspan x="73" y="421" fill="#ce9178">$items</tspan><tspan x="121" y="421" fill="#569cd6"> as</tspan><tspan x="145" y="421" fill="#d4d4d4"> </tspan><tspan x="153" y="421" fill="#ce9178">$item</tspan><tspan x="201" y="421" fill="#d4d4d4">) {</tspan>
+    <tspan x="25" y="448" fill="#d4d4d4">  echo </tspan><tspan x="73" y="448" fill="#ce9178">$item</tspan><tspan x="121" y="448" fill="#d4d4d4">;</tspan>
+    <tspan x="25" y="475" fill="#d4d4d4">}</tspan>
+
+    <!-- NODE.JS -->
+    <tspan x="25" y="516" fill="#f472b6">// NODE.JS</tspan>
+    <tspan x="25" y="543" fill="#569cd6">const</tspan><tspan x="57" y="543" fill="#d4d4d4"> fs = </tspan><tspan x="113" y="543" fill="#569cd6">require</tspan><tspan x="153" y="543" fill="#d4d4d4">(</tspan><tspan x="161" y="543" fill="#ce9178">'fs'</tspan><tspan x="201" y="543" fill="#d4d4d4">);</tspan>
+
+    <tspan x="25" y="570" fill="#d4d4d4">fs.readFile(</tspan><tspan x="113" y="570" fill="#ce9178">'file.txt'</tspan><tspan x="201" y="570" fill="#d4d4d4">, (err, data) </tspan><tspan x="273" y="570" fill="#d7ba7d">=&gt;</tspan><tspan x="297" y="570" fill="#d4d4d4"> {</tspan>
+    <tspan x="25" y="597" fill="#569cd6">  if</tspan><tspan x="49" y="597" fill="#d4d4d4"> (err) </tspan><tspan x="97" y="597" fill="#569cd6">throw</tspan><tspan x="137" y="597" fill="#d4d4d4"> err;</tspan>
+    <tspan x="25" y="624" fill="#d4d4d4">});</tspan>
+
+    <!-- PYTHON -->
+    <tspan x="25" y="665" fill="#f472b6"># PYTHON</tspan>
+    <tspan x="25" y="692" fill="#569cd6">for</tspan><tspan x="57" y="692" fill="#d4d4d4"> item </tspan><tspan x="113" y="692" fill="#569cd6">in</tspan><tspan x="145" y="692" fill="#d4d4d4"> items:</tspan>
+    <tspan x="25" y="719" fill="#d4d4d4">    print(item)</tspan>
+
+    <tspan x="25" y="760" fill="#569cd6">def</tspan><tspan x="65" y="760" fill="#dcdcaa"> calculate</tspan><tspan x="153" y="760" fill="#d4d4d4">(a, b):</tspan>
+    <tspan x="25" y="787" fill="#569cd6">    return</tspan><tspan x="89" y="787" fill="#d4d4d4"> a </tspan><tspan x="113" y="787" fill="#d7ba7d">+</tspan><tspan x="137" y="787" fill="#d4d4d4"> b</tspan>
+
+    <tspan x="25" y="828" fill="#569cd6">class</tspan><tspan x="73" y="828" fill="#4ec9b0"> Person</tspan><tspan x="153" y="828" fill="#d4d4d4">:</tspan>
+    <tspan x="25" y="855" fill="#d4d4d4">    def __init__(self):</tspan>
+    <tspan x="25" y="882" fill="#d4d4d4">        self.name = </tspan><tspan x="137" y="882" fill="#ce9178">"Alice"</tspan>
+
+    <!-- ASYNC/AWAIT -->
+    <tspan x="25" y="923" fill="#f472b6">// ASYNC/AWAIT</tspan>
+    <tspan x="25" y="950" fill="#569cd6">async function</tspan><tspan x="97" y="950" fill="#d4d4d4"> fetch() {</tspan>
+    <tspan x="25" y="977" fill="#569cd6">  const</tspan><tspan x="81" y="977" fill="#d4d4d4"> data = </tspan><tspan x="177" y="977" fill="#569cd6">await</tspan><tspan x="217" y="977" fill="#d4d4d4"> getAPI();</tspan>
+    <tspan x="25" y="1004" fill="#569cd6">  return</tspan><tspan x="81" y="1004" fill="#d4d4d4"> data;</tspan>
+    <tspan x="25" y="1031" fill="#d4d4d4">}</tspan>
+
+    <!-- ERROR HANDLING -->
+    <tspan x="25" y="1072" fill="#f472b6">// ERROR HANDLING</tspan>
+    <tspan x="25" y="1099" fill="#569cd6">try</tspan><tspan x="49" y="1099" fill="#d4d4d4"> {</tspan>
+    <tspan x="25" y="1126" fill="#d4d4d4">  riskyOp();</tspan>
+    <tspan x="25" y="1153" fill="#d4d4d4">} </tspan><tspan x="49" y="1153" fill="#569cd6">catch</tspan><tspan x="97" y="1153" fill="#d4d4d4"> (e) {</tspan>
+    <tspan x="25" y="1180" fill="#d4d4d4">  console.error(e);</tspan>
+    <tspan x="25" y="1207" fill="#d4d4d4">}</tspan>
+
+    <!-- DESTRUCTURING -->
+    <tspan x="25" y="1248" fill="#f472b6">// DESTRUCTURING</tspan>
+    <tspan x="25" y="1275" fill="#569cd6">const</tspan><tspan x="57" y="1275" fill="#d4d4d4"> {x, y, ...rest} = obj;</tspan>
+
+    <tspan x="25" y="1316" fill="#569cd6">const</tspan><tspan x="57" y="1316" fill="#d4d4d4"> [a, b] = arr;</tspan>
+
+    <tspan x="25" y="1357" fill="#569cd6">const</tspan><tspan x="57" y="1357" fill="#d4d4d4"> newArr = [...arr, </tspan><tspan x="169" y="1357" fill="#b5cea8">99</tspan><tspan x="193" y="1357" fill="#d4d4d4">];</tspan>
+
+    <!-- ANGULAR.JS -->
+    <tspan x="25" y="1398" fill="#f472b6">// ANGULAR.JS</tspan>
+    <tspan x="25" y="1425" fill="#d4d4d4">app.controller(</tspan><tspan x="113" y="1425" fill="#ce9178">'MyCtrl'</tspan><tspan x="185" y="1425" fill="#d4d4d4">, function(</tspan><tspan x="273" y="1425" fill="#ce9178">$scope</tspan><tspan x="321" y="1425" fill="#d4d4d4">) {</tspan>
+    <tspan x="25" y="1452" fill="#ce9178">  $scope</tspan><tspan x="97" y="1452" fill="#d4d4d4">.items = [</tspan><tspan x="169" y="1452" fill="#b5cea8">1</tspan><tspan x="185" y="1452" fill="#d4d4d4">, </tspan><tspan x="201" y="1452" fill="#b5cea8">2</tspan><tspan x="217" y="1452" fill="#d4d4d4">, </tspan><tspan x="233" y="1452" fill="#b5cea8">3</tspan><tspan x="249" y="1452" fill="#d4d4d4">];</tspan>
+    <tspan x="25" y="1479" fill="#d4d4d4">});</tspan>
+
+    <!-- ARROW FUNCTIONS -->
+    <tspan x="25" y="1520" fill="#f472b6">// ARROW FUNCTIONS</tspan>
+    <tspan x="25" y="1547" fill="#569cd6">const</tspan><tspan x="57" y="1547" fill="#d4d4d4"> add = (a, b) </tspan><tspan x="137" y="1547" fill="#d7ba7d">=&gt;</tspan><tspan x="161" y="1547" fill="#d4d4d4"> a </tspan><tspan x="193" y="1547" fill="#d7ba7d">+</tspan><tspan x="217" y="1547" fill="#d4d4d4"> b;</tspan>
+
+    <tspan x="25" y="1588" fill="#569cd6">const</tspan><tspan x="57" y="1588" fill="#d4d4d4"> numbers = [</tspan><tspan x="153" y="1588" fill="#b5cea8">1</tspan><tspan x="169" y="1588" fill="#d4d4d4">, </tspan><tspan x="185" y="1588" fill="#b5cea8">2</tspan><tspan x="201" y="1588" fill="#d4d4d4">, </tspan><tspan x="217" y="1588" fill="#b5cea8">3</tspan><tspan x="233" y="1588" fill="#d4d4d4">]</tspan>
+    <tspan x="25" y="1615" fill="#d4d4d4">  .map(n </tspan><tspan x="97" y="1615" fill="#d7ba7d">=&gt;</tspan><tspan x="121" y="1615" fill="#d4d4d4"> n </tspan><tspan x="145" y="1615" fill="#d7ba7d">*</tspan><tspan x="169" y="1615" fill="#b5cea8">2</tspan><tspan x="193" y="1615" fill="#d4d4d4">)</tspan>
+    <tspan x="25" y="1642" fill="#d4d4d4">  .filter(n </tspan><tspan x="105" y="1642" fill="#d7ba7d">=&gt;</tspan><tspan x="129" y="1642" fill="#d4d4d4"> n </tspan><tspan x="153" y="1642" fill="#d7ba7d">&gt;</tspan><tspan x="177" y="1642" fill="#d4d4d4"> </tspan><tspan x="185" y="1642" fill="#b5cea8">2</tspan><tspan x="201" y="1642" fill="#d4d4d4">)</tspan>
+
+    <!-- PROMISES -->
+    <tspan x="25" y="1683" fill="#f472b6">// PROMISES</tspan>
+    <tspan x="25" y="1710" fill="#569cd6">const</tspan><tspan x="57" y="1710" fill="#d4d4d4"> promise = </tspan><tspan x="169" y="1710" fill="#569cd6">new</tspan><tspan x="201" y="1710" fill="#d4d4d4"> Promise((res) </tspan><tspan x="305" y="1710" fill="#d7ba7d">=&gt;</tspan><tspan x="329" y="1710" fill="#d4d4d4"> {</tspan>
+    <tspan x="25" y="1737" fill="#d4d4d4">  res(</tspan><tspan x="97" y="1737" fill="#b5cea8">42</tspan><tspan x="121" y="1737" fill="#d4d4d4">);</tspan>
+    <tspan x="25" y="1764" fill="#d4d4d4">});</tspan>
+
+    <!-- CLASSES -->
+    <tspan x="25" y="1805" fill="#f472b6">// CLASSES &amp; OOP</tspan>
+    <tspan x="25" y="1832" fill="#569cd6">class</tspan><tspan x="73" y="1832" fill="#4ec9b0"> Animal</tspan><tspan x="169" y="1832" fill="#d4d4d4"> {</tspan>
+    <tspan x="25" y="1859" fill="#d4d4d4">  constructor(name) {</tspan>
+    <tspan x="25" y="1886" fill="#569cd6">    this</tspan><tspan x="65" y="1886" fill="#d4d4d4">.name = name;</tspan>
+    <tspan x="25" y="1913" fill="#d4d4d4">  }</tspan>
+    <tspan x="25" y="1940" fill="#d4d4d4">  speak() {</tspan>
+    <tspan x="25" y="1967" fill="#569cd6">    return</tspan><tspan x="81" y="1967" fill="#ce9178"> `${</tspan><tspan x="121" y="1967" fill="#569cd6">this</tspan><tspan x="161" y="1967" fill="#d4d4d4">.name} says`;</tspan>
+    <tspan x="25" y="1994" fill="#d4d4d4">  }</tspan>
+    <tspan x="25" y="2021" fill="#d4d4d4">}</tspan>
+
+    <!-- TEMPLATE LITERALS -->
+    <tspan x="25" y="2062" fill="#f472b6">// TEMPLATE LITERALS</tspan>
+    <tspan x="25" y="2089" fill="#569cd6">const</tspan><tspan x="57" y="2089" fill="#d4d4d4"> msg = </tspan><tspan x="169" y="2089" fill="#ce9178">`Hello ${name}`</tspan><tspan x="305" y="2089" fill="#d4d4d4">;</tspan>
+
+    <tspan x="25" y="2130" fill="#d4d4d4">console.log(</tspan><tspan x="121" y="2130" fill="#ce9178">`Total: ${a+b}`</tspan><tspan x="281" y="2130" fill="#d4d4d4">);</tspan>
+
+    <!-- SWITCH STATEMENTS -->
+    <tspan x="25" y="2171" fill="#f472b6">// SWITCH CASES</tspan>
+    <tspan x="25" y="2198" fill="#569cd6">switch</tspan><tspan x="65" y="2198" fill="#d4d4d4"> (type) {</tspan>
+    <tspan x="25" y="2225" fill="#569cd6">  case</tspan><tspan x="73" y="2225" fill="#ce9178"> "A"</tspan><tspan x="121" y="2225" fill="#d4d4d4">:</tspan>
+    <tspan x="25" y="2252" fill="#d4d4d4">    handle(); </tspan><tspan x="121" y="2252" fill="#569cd6">break</tspan><tspan x="153" y="2252" fill="#d4d4d4">;</tspan>
+    <tspan x="25" y="2279" fill="#569cd6">  default</tspan><tspan x="97" y="2279" fill="#d4d4d4">:</tspan>
+    <tspan x="25" y="2306" fill="#d4d4d4">    reset();</tspan>
+
+    <!-- REGEX -->
+    <tspan x="25" y="2347" fill="#f472b6">// REGEX &amp; METHODS</tspan>
+    <tspan x="25" y="2374" fill="#569cd6">const</tspan><tspan x="57" y="2374" fill="#d4d4d4"> regex = /</tspan><tspan x="113" y="2374" fill="#d4d4d4">test</tspan><tspan x="169" y="2374" fill="#d4d4d4">/gi;</tspan>
+
+    <tspan x="25" y="2415" fill="#d4d4d4">text.match(regex)</tspan>
+    <tspan x="25" y="2442" fill="#d4d4d4">  .forEach(m </tspan><tspan x="137" y="2442" fill="#d7ba7d">=&gt;</tspan><tspan x="161" y="2442" fill="#d4d4d4"> {</tspan>
+    <tspan x="25" y="2469" fill="#d4d4d4">    use(m);</tspan>
+    <tspan x="25" y="2496" fill="#d4d4d4">  });</tspan>
+
+    <!-- OPTIONAL CHAINING -->
+    <tspan x="25" y="2537" fill="#f472b6">// OPTIONAL CHAINING</tspan>
+    <tspan x="25" y="2564" fill="#569cd6">const</tspan><tspan x="57" y="2564" fill="#d4d4d4"> val = obj</tspan><tspan x="137" y="2564" fill="#d7ba7d">?.</tspan><tspan x="161" y="2564" fill="#d4d4d4">prop </tspan><tspan x="217" y="2564" fill="#d7ba7d">??</tspan><tspan x="241" y="2564" fill="#ce9178"> "def"</tspan><tspan x="297" y="2564" fill="#d4d4d4">;</tspan>
+
+    <!-- SPREAD OPERATOR -->
+    <tspan x="25" y="2605" fill="#f472b6">// SPREAD OPERATOR</tspan>
+    <tspan x="25" y="2632" fill="#569cd6">const</tspan><tspan x="57" y="2632" fill="#d4d4d4"> combined = [</tspan><tspan x="169" y="2632" fill="#d7ba7d">...</tspan><tspan x="193" y="2632" fill="#d4d4d4">arr1, </tspan><tspan x="249" y="2632" fill="#d7ba7d">...</tspan><tspan x="273" y="2632" fill="#d4d4d4">arr2];</tspan>
+
+    <tspan x="25" y="2673" fill="#569cd6">const</tspan><tspan x="57" y="2673" fill="#d4d4d4"> merged = { </tspan><tspan x="129" y="2673" fill="#d7ba7d">...</tspan><tspan x="153" y="2673" fill="#d4d4d4">obj1, </tspan><tspan x="209" y="2673" fill="#d7ba7d">...</tspan><tspan x="233" y="2673" fill="#d4d4d4">obj2 };</tspan>
+
+    <!-- HIGHER ORDER FUNCTIONS -->
+    <tspan x="25" y="2714" fill="#f472b6">// HIGHER ORDER</tspan>
+    <tspan x="25" y="2741" fill="#569cd6">const</tspan><tspan x="57" y="2741" fill="#d4d4d4"> compose = (f, g) </tspan><tspan x="177" y="2741" fill="#d7ba7d">=&gt;</tspan><tspan x="201" y="2741" fill="#d4d4d4"> x </tspan><tspan x="233" y="2741" fill="#d7ba7d">=&gt;</tspan><tspan x="257" y="2741" fill="#d4d4d4"> f(g(x));</tspan>
+
+    <tspan x="25" y="2782" fill="#569cd6">const</tspan><tspan x="57" y="2782" fill="#d4d4d4"> curry = fn </tspan><tspan x="137" y="2782" fill="#d7ba7d">=&gt;</tspan><tspan x="161" y="2782" fill="#d4d4d4"> a </tspan><tspan x="193" y="2782" fill="#d7ba7d">=&gt;</tspan><tspan x="217" y="2782" fill="#d4d4d4"> b </tspan><tspan x="249" y="2782" fill="#d7ba7d">=&gt;</tspan><tspan x="273" y="2782" fill="#d4d4d4"> fn(a, b);</tspan>
+
+    <!-- GENERATORS -->
+    <tspan x="25" y="2823" fill="#f472b6">// GENERATORS</tspan>
+    <tspan x="25" y="2850" fill="#569cd6">function*</tspan><tspan x="73" y="2850" fill="#d4d4d4"> gen() {</tspan>
+    <tspan x="25" y="2877" fill="#569cd6">  yield</tspan><tspan x="73" y="2877" fill="#b5cea8"> 1</tspan><tspan x="97" y="2877" fill="#d4d4d4">;</tspan>
+    <tspan x="25" y="2904" fill="#569cd6">  yield</tspan><tspan x="73" y="2904" fill="#b5cea8"> 2</tspan><tspan x="97" y="2904" fill="#d4d4d4">;</tspan>
+    <tspan x="25" y="2931" fill="#d4d4d4">}</tspan>
+
+    <!-- SYMBOLS & ITERATORS -->
+    <tspan x="25" y="2972" fill="#f472b6">// SYMBOLS</tspan>
+    <tspan x="25" y="2999" fill="#569cd6">const</tspan><tspan x="57" y="2999" fill="#d4d4d4"> id = Symbol(</tspan><tspan x="153" y="2999" fill="#ce9178">'id'</tspan><tspan x="193" y="2999" fill="#d4d4d4">);</tspan>
+
+    <tspan x="25" y="3040" fill="#d4d4d4">obj[id] = </tspan><tspan x="129" y="3040" fill="#b5cea8">123</tspan><tspan x="161" y="3040" fill="#d4d4d4">;</tspan>
+
+    <!-- REFLECT API -->
+    <tspan x="25" y="3081" fill="#f472b6">// REFLECT API</tspan>
+    <tspan x="25" y="3108" fill="#569cd6">const</tspan><tspan x="57" y="3108" fill="#d4d4d4"> has = </tspan><tspan x="137" y="3108" fill="#d4d4d4">Reflect.has(obj, key);</tspan>
+
+    <tspan x="25" y="3149" fill="#569cd6">const</tspan><tspan x="57" y="3149" fill="#d4d4d4"> keys = </tspan><tspan x="137" y="3149" fill="#d4d4d4">Reflect.ownKeys(obj);</tspan>
+  </text>
+</svg>
