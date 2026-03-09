@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import {
+  ArrowUp,
   ArrowRight,
   CodeSlash,
   Envelope,
@@ -101,6 +102,7 @@ type Translation = {
 };
 
 type Lang = "fr" | "en" | "zh" | "th" | "ru" | "he" | "ar";
+type ContactStatus = "idle" | "sending" | "success" | "error";
 
 const STORAGE_KEY = "tidsite.lang";
 
@@ -120,8 +122,8 @@ const translations: Record<Lang, Translation> = {
     nav: {
       home: "Accueil",
       expertise: "Expertise",
-      projects: "Projets",
       approach: "Méthode",
+      projects: "Projets",
       testimonials: "Témoignages",
       contact: "Contact"
     },
@@ -448,8 +450,8 @@ const translations: Record<Lang, Translation> = {
     nav: {
       home: "首页",
       expertise: "专长",
-      projects: "项目",
       approach: "方法",
+      projects: "项目",
       testimonials: "评价",
       contact: "联系"
     },
@@ -601,8 +603,8 @@ const translations: Record<Lang, Translation> = {
     nav: {
       home: "หน้าแรก",
       expertise: "ความเชี่ยวชาญ",
-      projects: "โปรเจกต์",
       approach: "แนวทาง",
+      projects: "โปรเจกต์",
       testimonials: "รีวิว",
       contact: "ติดต่อ"
     },
@@ -764,8 +766,8 @@ const translations: Record<Lang, Translation> = {
     nav: {
       home: "Главная",
       expertise: "Экспертиза",
-      projects: "Проекты",
       approach: "Подход",
+      projects: "Проекты",
       testimonials: "Отзывы",
       contact: "Контакты"
     },
@@ -928,8 +930,8 @@ const translations: Record<Lang, Translation> = {
     nav: {
       home: "בית",
       expertise: "מומחיות",
-      projects: "פרויקטים",
       approach: "שיטה",
+      projects: "פרויקטים",
       testimonials: "המלצות",
       contact: "צור קשר"
     },
@@ -1091,8 +1093,8 @@ const translations: Record<Lang, Translation> = {
     nav: {
       home: "الرئيسية",
       expertise: "الخبرة",
-      projects: "المشاريع",
       approach: "المنهجية",
+      projects: "المشاريع",
       testimonials: "آراء العملاء",
       contact: "تواصل"
     },
@@ -1282,19 +1284,80 @@ const detectPreferredLanguage = (): Lang => {
   return "fr";
 };
 
+const getCaseStudies = (lang: Lang) => {
+  if (lang === "fr") {
+    return {
+      eyebrow: "Études de cas",
+      title: "Impact métier mesurable",
+      items: [
+        {
+          title: "Automation Trading",
+          challenge: "Exécution manuelle lente et erreurs fréquentes.",
+          impact: "Processus automatisé 24/7, réduction des erreurs opérationnelles."
+        },
+        {
+          title: "Signal Engine",
+          challenge: "Signaux Telegram non structurés et difficilement exploitables.",
+          impact: "Parsing temps réel, données normalisées prêtes à l'exécution."
+        },
+        {
+          title: "Tourism SaaS",
+          challenge: "Parcours de réservation fragmenté côté partenaires.",
+          impact: "Plateforme unifiée, meilleure fluidité des réservations et pilotage."
+        }
+      ]
+    };
+  }
+
+  return {
+    eyebrow: "Case Studies",
+    title: "Measurable Business Impact",
+    items: [
+      {
+        title: "Trading Automation",
+        challenge: "Manual execution was slow and error-prone.",
+        impact: "24/7 automated flow with lower operational mistakes."
+      },
+      {
+        title: "Signal Engine",
+        challenge: "Telegram signals were unstructured and hard to execute.",
+        impact: "Real-time parsing into normalized, execution-ready data."
+      },
+      {
+        title: "Tourism SaaS",
+        challenge: "Booking journey was fragmented across partners.",
+        impact: "Unified platform with smoother booking operations and visibility."
+      }
+    ]
+  };
+};
+
 const App: React.FC = () => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [lang, setLang] = useState<Lang>(detectPreferredLanguage);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
+  const [contactStatus, setContactStatus] = useState<ContactStatus>("idle");
+  const [contactError, setContactError] = useState("");
+  const [contactForm, setContactForm] = useState({
+    name: "",
+    email: "",
+    message: "",
+    company: "",
+    startedAt: Date.now()
+  });
   const containerRef = useRef<HTMLDivElement | null>(null);
 
   const t = translations[lang];
+  const caseStudies = getCaseStudies(lang);
 
   const navLinks = useMemo(
     () => [
       { label: t.nav.home, href: "#home" },
       { label: t.nav.expertise, href: "#expertise" },
-      { label: t.nav.projects, href: "#projects" },
       { label: t.nav.approach, href: "#approach" },
+      { label: t.nav.projects, href: "#projects" },
       { label: t.nav.testimonials, href: "#testimonials" },
       { label: t.nav.contact, href: "#contact" }
     ],
@@ -1338,9 +1401,54 @@ const App: React.FC = () => {
     document.documentElement.dir = lang === "ar" || lang === "he" ? "rtl" : "ltr";
   }, [lang]);
 
+  const onContactChange = (
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
+    const { name, value } = event.target;
+    setContactForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const onContactSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setContactStatus("sending");
+    setContactError("");
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(contactForm)
+      });
+
+      const payload = await response.json().catch(() => ({}));
+
+      if (!response.ok || payload?.ok !== true) {
+        throw new Error(payload?.error || "Could not send message.");
+      }
+
+      setContactStatus("success");
+      setContactForm({
+        name: "",
+        email: "",
+        message: "",
+        company: "",
+        startedAt: Date.now()
+      });
+    } catch (error) {
+      setContactStatus("error");
+      setContactError(error instanceof Error ? error.message : "Could not send message.");
+    }
+  };
+
   useEffect(() => {
     const elements = Array.from(document.querySelectorAll<HTMLElement>(".reveal-on-scroll"));
     if (!elements.length) return;
+
+    const isFigmaCapture = window.location.hash.includes("figmacapture=");
+    if (isFigmaCapture) {
+      elements.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       elements.forEach((el) => el.classList.add("is-visible"));
@@ -1368,10 +1476,61 @@ const App: React.FC = () => {
     return () => observer.disconnect();
   }, [lang]);
 
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY || document.documentElement.scrollTop;
+      setShowBackToTop(y > 420);
+
+      const doc = document.documentElement;
+      const maxScrollable = doc.scrollHeight - doc.clientHeight;
+      const ratio = maxScrollable > 0 ? Math.min(Math.max(y / maxScrollable, 0), 1) : 0;
+      setScrollProgress(ratio);
+    };
+
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const targets = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        "#home, #expertise, #projects, #approach, #testimonials, #contact"
+      )
+    );
+    if (!targets.length || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        });
+      },
+      {
+        rootMargin: "-30% 0px -55% 0px",
+        threshold: 0.1
+      }
+    );
+
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, [lang]);
+
   return (
     <div className="app-bg text-light">
       <TypewriterBg />
       <div className="page-content">
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
+        <div className="scroll-progress-track" aria-hidden="true">
+          <div
+            className="scroll-progress-bar"
+            style={{ transform: `scaleX(${scrollProgress})` }}
+          />
+        </div>
         <nav className="top-nav">
           <div
             ref={containerRef}
@@ -1433,7 +1592,8 @@ const App: React.FC = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="nav-link-item"
+                  className={`nav-link-item ${activeSection === link.href.slice(1) ? "is-active" : ""}`}
+                  aria-current={activeSection === link.href.slice(1) ? "page" : undefined}
                   onClick={() => setMobileOpen(false)}
                 >
                   {link.label}
@@ -1460,312 +1620,434 @@ const App: React.FC = () => {
           </div>
         </nav>
 
-        <header id="home" className="hero text-center text-md-start">
-          <div className="container py-4">
-            <div className="row align-items-center">
-              <div className="d-flex align-items-center gap-4">
-                <picture>
-                  <source srcSet={meProWebp} type="image/webp" />
-                  <img
-                    src={meImg}
-                    loading="lazy"
-                    decoding="async"
-                    alt="portrait"
-                    className="profile-avatar"
-                  />
-                </picture>
-                <div>
-                  <span
-                    className="badge rounded-pill mb-2"
-                    style={{
-                      background: "rgba(129,140,248,0.15)",
-                      color: "#a5b4fc",
-                      border: "1px solid rgba(129,140,248,0.3)",
-                      fontSize: "0.75rem",
-                      letterSpacing: "0.08em"
-                    }}
-                  >
-                    {t.hero.availability}
-                  </span>
-                  <h1 className="display-4 fw-bold lh-sm mb-0 gradient-heading">
-                    {t.hero.title}
-                  </h1>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="container py-5">
-            <div className="row align-items-center">
-              <div className="col-md-7">
-                <div className="glass-panel p-4">
-                  <p className="text-uppercase text-secondary fw-semibold tracking">
-                    {t.hero.subtitle}
-                  </p>
-                  <p className="lead text-white mb-4">{t.hero.lead}</p>
-                </div>
-                <div className="d-flex gap-3 flex-wrap mt-4">
-                  <a
-                    href="#contact"
-                    className="btn btn-primary btn-lg shadow-sm d-flex align-items-center gap-2"
-                  >
-                    {t.hero.projectCta}
-                    <ArrowRight />
-                  </a>
-                  <div className="d-flex gap-3">
-                    <a
-                      href="https://github.com/tidjean"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-link"
-                      aria-label={t.hero.social.github}
+        <main id="main-content">
+          <header id="home" className="hero text-center text-md-start">
+            <div className="container py-4">
+              <div className="row align-items-center">
+                <div className="d-flex align-items-center gap-4">
+                  <picture>
+                    <source srcSet={meProWebp} type="image/webp" />
+                    <img
+                      src={meImg}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      alt="portrait"
+                      width={144}
+                      height={144}
+                      className="profile-avatar"
+                    />
+                  </picture>
+                  <div>
+                    <span
+                      className="badge rounded-pill mb-2"
+                      style={{
+                        background: "rgba(129,140,248,0.15)",
+                        color: "#a5b4fc",
+                        border: "1px solid rgba(129,140,248,0.3)",
+                        fontSize: "0.75rem",
+                        letterSpacing: "0.08em"
+                      }}
                     >
-                      <Github size={28} />
-                    </a>
-                    <a
-                      href="https://www.linkedin.com/in/jean-baptiste-aloncle/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-link"
-                      aria-label={t.hero.social.linkedin}
-                    >
-                      <Linkedin size={28} />
-                    </a>
-                    <a
-                      href="mailto:tidjean@gmail.com"
-                      className="social-link"
-                      aria-label={t.hero.social.email}
-                    >
-                      <Envelope size={28} />
-                    </a>
-                    <a
-                      href="https://bitbucket.org/tidjean/"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="social-link"
-                      aria-label={t.hero.social.bitbucket}
-                    >
-                      <CodeSlash size={28} />
-                    </a>
+                      {t.hero.availability}
+                    </span>
+                    <h1 className="display-4 fw-bold lh-sm mb-0 gradient-heading">
+                      {t.hero.title}
+                    </h1>
                   </div>
                 </div>
               </div>
-              <div className="col-md-5 mt-5 mt-md-0">
-                <div className="glass-panel p-4">
-                  <p className="text-uppercase text-secondary fw-semibold mb-2">
-                    {t.hero.coreTech}
-                  </p>
-                  <div className="d-flex flex-wrap gap-2 mb-3">
-                    {[
-                      "LLM Integrations",
-                      "Prompt Engineering",
-                      "RAG Pipelines",
-                      "TypeScript",
-                      "Node.js",
-                      "Python",
-                      "MySQL",
-                      "PostgreSQL",
-                      "Linux Server",
-                      "OpenAI API",
-                      "Automation"
-                    ].map((skill) => (
-                      <span key={skill} className="badge rounded-pill pill">
-                        {skill}
-                      </span>
-                    ))}
+            </div>
+            <div className="container py-5">
+              <div className="row align-items-center">
+                <div className="col-md-7">
+                  <div className="glass-panel p-4">
+                    <p className="text-uppercase text-secondary fw-semibold tracking">
+                      {t.hero.subtitle}
+                    </p>
+                    <p className="lead text-white mb-4">{t.hero.lead}</p>
                   </div>
-                  <p className="text-uppercase text-secondary fw-semibold mb-2">
-                    {t.hero.services}
-                  </p>
-                  <ul className="list-unstyled text-white mb-0">
-                    {t.hero.serviceItems.map((item) => (
-                      <li key={item}>{"\u2022 "}{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        <section
-          id="expertise"
-          className="py-5 border-top border-light section-light"
-        >
-          <div className="container">
-            <div className="section-heading">
-              <p className="text-uppercase text-secondary fw-semibold mb-2">
-                {t.expertise.eyebrow}
-              </p>
-              <h2 className="h1 fw-bold">{t.expertise.title}</h2>
-            </div>
-            <div className="row g-4">
-              {t.expertise.highlights.map((item, index) => (
-                <div className="col-md-4" key={item.title}>
-                  <div
-                    className="card h-100 bg-dark border-light-subtle reveal-on-scroll"
-                    style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}
-                  >
-                    <div className="card-body">
-                      <div className="d-flex align-items-center gap-3 mb-3">
-                        <div className="icon-circle mb-0">
-                          <i className={`bi ${item.icon}`} />
-                        </div>
-                        <h3 className="h4 mb-0">{item.title}</h3>
-                      </div>
-                      <p className="text-white-50 mb-0">{item.description}</p>
+                  <div className="d-flex gap-3 flex-wrap mt-4">
+                    <a
+                      href="#contact"
+                      className="btn btn-primary btn-lg shadow-sm d-flex align-items-center gap-2"
+                    >
+                      {t.hero.projectCta}
+                      <ArrowRight />
+                    </a>
+                    <div className="d-flex gap-3">
+                      <a
+                        href="https://github.com/tidjean"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="social-link"
+                        aria-label={t.hero.social.github}
+                      >
+                        <Github size={28} />
+                      </a>
+                      <a
+                        href="https://www.linkedin.com/in/jean-baptiste-aloncle/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="social-link"
+                        aria-label={t.hero.social.linkedin}
+                      >
+                        <Linkedin size={28} />
+                      </a>
+                      <a
+                        href="mailto:tidjean@proton.me"
+                        className="social-link"
+                        aria-label={t.hero.social.email}
+                      >
+                        <Envelope size={28} />
+                      </a>
+                      <a
+                        href="https://bitbucket.org/tidjean/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="social-link"
+                        aria-label={t.hero.social.bitbucket}
+                      >
+                        <CodeSlash size={28} />
+                      </a>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section
-          id="approach"
-          className="py-5 border-top border-light-subtle section-dark"
-        >
-          <div className="container">
-            <div className="row g-4 align-items-center">
-              <div className="col-md-6">
-                <p className="text-uppercase text-secondary fw-semibold mb-2">
-                  {t.approach.eyebrow}
-                </p>
-                <h2 className="h1 fw-bold">{t.approach.title}</h2>
-                <p className="text-white-50">{t.approach.description}</p>
-              </div>
-              <div className="col-md-6">
-                <div className="timeline">
-                  {t.approach.steps.map((step, index) => (
-                    <div className="timeline-item" key={step.title}>
-                      <div className="timeline-badge">{index + 1}</div>
-                      <div>
-                        <h3 className="h5 mb-1">{step.title}</h3>
-                        <p className="text-white-50 mb-0">{step.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="projects" className="py-5 section-light">
-          <div className="container">
-            <div className="section-heading">
-              <p className="text-uppercase text-secondary fw-semibold mb-2">
-                {t.projects.eyebrow}
-              </p>
-              <h2 className="h1 fw-bold">{t.projects.title}</h2>
-            </div>
-            <div className="row g-4">
-              {t.projects.items.map((project, index) => (
-                <div className="col-md-4" key={project.name}>
-                  <div
-                    className="card h-100 bg-dark border-light-subtle reveal-on-scroll"
-                    style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}
-                  >
-                    <div className="card-body">
-                      <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
-                        <h3 className="h4 mb-0">{project.name}</h3>
-                        <span className="badge rounded-pill project-tech-badge">
-                          {project.stack[0]}
+                <div className="col-md-5 mt-5 mt-md-0">
+                  <div className="glass-panel p-4">
+                    <p className="text-uppercase text-secondary fw-semibold mb-2">
+                      {t.hero.coreTech}
+                    </p>
+                    <div className="d-flex flex-wrap gap-2 mb-3">
+                      {[
+                        "LLM Integrations",
+                        "Prompt Engineering",
+                        "RAG Pipelines",
+                        "TypeScript",
+                        "Node.js",
+                        "Python",
+                        "MySQL",
+                        "PostgreSQL",
+                        "Linux Server",
+                        "OpenAI API",
+                        "Automation"
+                      ].map((skill) => (
+                        <span key={skill} className="badge rounded-pill pill">
+                          {skill}
                         </span>
+                      ))}
+                    </div>
+                    <p className="text-uppercase text-secondary fw-semibold mb-2">
+                      {t.hero.services}
+                    </p>
+                    <ul className="list-unstyled text-white mb-0">
+                      {t.hero.serviceItems.map((item) => (
+                        <li key={item}>{"\u2022 "}{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <section
+            id="expertise"
+            className="py-5 border-top border-light section-light"
+          >
+            <div className="container">
+              <div className="section-heading">
+                <p className="text-uppercase text-secondary fw-semibold mb-2">
+                  {t.expertise.eyebrow}
+                </p>
+                <h2 className="h1 fw-bold">{t.expertise.title}</h2>
+              </div>
+              <div className="row g-4">
+                {t.expertise.highlights.map((item, index) => (
+                  <div className="col-md-4" key={item.title}>
+                    <div
+                      className="card h-100 bg-dark border-light-subtle reveal-on-scroll"
+                      style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}
+                    >
+                      <div className="card-body">
+                        <div className="d-flex align-items-center gap-3 mb-3">
+                          <div className="icon-circle mb-0">
+                            <i className={`bi ${item.icon}`} />
+                          </div>
+                          <h3 className="h4 mb-0">{item.title}</h3>
+                        </div>
+                        <p className="text-white-50 mb-0">{item.description}</p>
                       </div>
-                      <p className="text-white-50">{project.description}</p>
-                      <ul className="text-white-50 ps-3 mb-3">
-                        {project.features.map((feature) => (
-                          <li key={feature}>{feature}</li>
-                        ))}
-                      </ul>
-                      <div className="d-flex flex-wrap gap-2">
-                        {project.stack.map((tech) => (
-                          <span key={tech} className="badge rounded-pill pill">
-                            {tech}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="approach"
+            className="py-5 border-top border-light-subtle section-dark"
+          >
+            <div className="container">
+              <div className="row g-4 align-items-center">
+                <div className="col-md-6">
+                  <p className="text-uppercase text-secondary fw-semibold mb-2">
+                    {t.approach.eyebrow}
+                  </p>
+                  <h2 className="h1 fw-bold">{t.approach.title}</h2>
+                  <p className="text-white-50">{t.approach.description}</p>
+                </div>
+                <div className="col-md-6">
+                  <div className="timeline">
+                    {t.approach.steps.map((step, index) => (
+                      <div className="timeline-item" key={step.title}>
+                        <div className="timeline-badge">{index + 1}</div>
+                        <div>
+                          <h3 className="h5 mb-1">{step.title}</h3>
+                          <p className="text-white-50 mb-0">{step.description}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="projects" className="py-5 section-light">
+            <div className="container">
+              <div className="section-heading">
+                <p className="text-uppercase text-secondary fw-semibold mb-2">
+                  {t.projects.eyebrow}
+                </p>
+                <h2 className="h1 fw-bold">{t.projects.title}</h2>
+              </div>
+              <div className="row g-4">
+                {t.projects.items.map((project, index) => (
+                  <div className="col-md-4" key={project.name}>
+                    <div
+                      className="card h-100 bg-dark border-light-subtle reveal-on-scroll"
+                      style={{ "--reveal-delay": `${index * 90}ms` } as React.CSSProperties}
+                    >
+                      <div className="card-body">
+                        <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
+                          <h3 className="h4 mb-0">{project.name}</h3>
+                          <span className="badge rounded-pill project-tech-badge">
+                            {project.stack[0]}
                           </span>
-                        ))}
+                        </div>
+                        <p className="text-white-50">{project.description}</p>
+                        <ul className="text-white-50 ps-3 mb-3">
+                          {project.features.map((feature) => (
+                            <li key={feature}>{feature}</li>
+                          ))}
+                        </ul>
+                        <div className="d-flex flex-wrap gap-2">
+                          {project.stack.map((tech) => (
+                            <span key={tech} className="badge rounded-pill pill">
+                              {tech}
+                            </span>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <section id="testimonials" className="py-5 section-dark">
-          <div className="container">
-            <div className="section-heading">
-              <p className="text-uppercase text-secondary fw-semibold mb-2">
-                {t.testimonials.eyebrow}
-              </p>
-              <h2 className="h1 fw-bold">{t.testimonials.title}</h2>
-            </div>
-            <div className="row g-4">
-              {t.testimonials.items.map((testimonial, index) => (
-                <div className="col-md-6" key={testimonial.author}>
-                  <div
-                    className="card h-100 bg-dark border-light-subtle reveal-on-scroll"
-                    style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties}
-                  >
-                    <div className="card-body">
-                      <p className="fs-5 fst-italic text-white">
-                        {"\u201C"}
-                        {testimonial.quote}
-                        {"\u201D"}
-                      </p>
-                      <p className="fw-semibold mb-0">{testimonial.author}</p>
-                      <p className="text-secondary">{testimonial.role}</p>
+          <section id="testimonials" className="py-5 section-dark">
+            <div className="container">
+              <div className="section-heading">
+                <p className="text-uppercase text-secondary fw-semibold mb-2">
+                  {t.testimonials.eyebrow}
+                </p>
+                <h2 className="h1 fw-bold">{t.testimonials.title}</h2>
+              </div>
+              <div className="row g-4">
+                {t.testimonials.items.map((testimonial, index) => (
+                  <div className="col-md-6" key={testimonial.author}>
+                    <div
+                      className="card h-100 bg-dark border-light-subtle reveal-on-scroll"
+                      style={{ "--reveal-delay": `${index * 100}ms` } as React.CSSProperties}
+                    >
+                      <div className="card-body">
+                        <p className="fs-5 fst-italic text-white">
+                          {"\u201C"}
+                          {testimonial.quote}
+                          {"\u201D"}
+                        </p>
+                        <p className="fw-semibold mb-0">{testimonial.author}</p>
+                        <p className="text-secondary">{testimonial.role}</p>
+                      </div>
                     </div>
                   </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section id="case-studies" className="py-5 section-light">
+            <div className="container">
+              <div className="section-heading">
+                <p className="text-uppercase text-secondary fw-semibold mb-2">
+                  {caseStudies.eyebrow}
+                </p>
+                <h2 className="h1 fw-bold">{caseStudies.title}</h2>
+              </div>
+              <div className="row g-4">
+                {caseStudies.items.map((item, index) => (
+                  <div className="col-md-4" key={item.title}>
+                    <article
+                      className="card h-100 bg-dark border-light-subtle reveal-on-scroll"
+                      style={{ "--reveal-delay": `${index * 80}ms` } as React.CSSProperties}
+                    >
+                      <div className="card-body">
+                        <h3 className="h5 mb-3">{item.title}</h3>
+                        <p className="mb-2 text-white-50"><strong>Challenge:</strong> {item.challenge}</p>
+                        <p className="mb-0 text-white-50"><strong>Impact:</strong> {item.impact}</p>
+                      </div>
+                    </article>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section
+            id="contact"
+            className="py-5 border-top border-light section-light"
+          >
+            <div className="container text-center">
+              <p className="text-uppercase text-secondary fw-semibold mb-2">
+                {t.contact.eyebrow}
+              </p>
+              <h2 className="display-5 fw-bold mb-4">{t.contact.title}</h2>
+              <p className="lead text-white-50 mb-4">
+                {t.contact.descriptionBeforeMail}{" "}
+                <a href="mailto:tidjean@proton.me">tidjean@proton.me</a>{" "}
+                {t.contact.descriptionAfterMail}
+              </p>
+              <div className="d-flex justify-content-center gap-3 flex-wrap">
+                <a
+                  href="mailto:tidjean@proton.me"
+                  className="btn btn-outline-light btn-lg"
+                >
+                  {t.contact.emailCta}
+                </a>
+                <a
+                  href="https://calendly.com/tidjean/30min"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary btn-lg"
+                >
+                  {t.contact.callCta}
+                </a>
+              </div>
+
+              <form className="contact-form mt-4 text-start mx-auto" onSubmit={onContactSubmit}>
+                <div className="row g-3">
+                  <div className="col-md-6">
+                    <label htmlFor="name" className="form-label">Name</label>
+                    <input
+                      id="name"
+                      name="name"
+                      className="form-control"
+                      value={contactForm.name}
+                      onChange={onContactChange}
+                      autoComplete="name"
+                      required
+                      minLength={2}
+                      maxLength={120}
+                    />
+                  </div>
+                  <div className="col-md-6">
+                    <label htmlFor="email" className="form-label">Email</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      className="form-control"
+                      value={contactForm.email}
+                      onChange={onContactChange}
+                      autoComplete="email"
+                      required
+                    />
+                  </div>
+                  <div className="col-12 d-none" aria-hidden="true">
+                    <label htmlFor="company">Company</label>
+                    <input
+                      id="company"
+                      name="company"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={contactForm.company}
+                      onChange={onContactChange}
+                    />
+                  </div>
+                  <div className="col-12">
+                    <label htmlFor="message" className="form-label">Message</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      className="form-control"
+                      value={contactForm.message}
+                      onChange={onContactChange}
+                      required
+                      minLength={15}
+                      maxLength={4000}
+                      rows={5}
+                    />
+                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
-        <section
-          id="contact"
-          className="py-5 border-top border-light section-light"
+                <div className="d-flex align-items-center justify-content-between mt-3 gap-3 flex-wrap">
+                  <small className="text-secondary">
+                    Protected by anti-spam checks (honeypot, time-trap, and rate limiting).
+                  </small>
+                  <button
+                    type="submit"
+                    className="btn btn-primary"
+                    disabled={contactStatus === "sending"}
+                  >
+                    {contactStatus === "sending" ? "Sending..." : "Send message"}
+                  </button>
+                </div>
+
+                {contactStatus === "success" && (
+                  <p className="mt-3 text-success mb-0">Message sent successfully.</p>
+                )}
+                {contactStatus === "error" && (
+                  <p className="mt-3 text-danger mb-0">{contactError || "Failed to send message."}</p>
+                )}
+              </form>
+            </div>
+          </section>
+
+          <footer className="py-4 border-top border-light-subtle">
+            <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-secondary">
+              <span>
+                {"\u00A9"} {new Date().getFullYear()} TiDeV {"\u00B7"} {t.footer.rights}
+              </span>
+              <div className="footer-links small d-flex gap-3 align-items-center">
+                <span>{t.footer.builtWith}</span>
+                <a href="/privacy.html">Privacy</a>
+                <a href="/legal.html">Legal</a>
+              </div>
+            </div>
+          </footer>
+        </main>
+
+        <button
+          type="button"
+          className={`back-to-top ${showBackToTop ? "is-visible" : ""}`}
+          aria-label="Back to top"
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         >
-          <div className="container text-center">
-            <p className="text-uppercase text-secondary fw-semibold mb-2">
-              {t.contact.eyebrow}
-            </p>
-            <h2 className="display-5 fw-bold mb-4">{t.contact.title}</h2>
-            <p className="lead text-white-50 mb-4">
-              {t.contact.descriptionBeforeMail}{" "}
-              <a href="mailto:tidjean@gmail.com">tidjean@gmail.com</a>{" "}
-              {t.contact.descriptionAfterMail}
-            </p>
-            <div className="d-flex justify-content-center gap-3 flex-wrap">
-              <a
-                href="mailto:tidjean@gmail.com"
-                className="btn btn-outline-light btn-lg"
-              >
-                {t.contact.emailCta}
-              </a>
-              <a
-                href="https://calendly.com/tidjean/30min"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-primary btn-lg"
-              >
-                {t.contact.callCta}
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <footer className="py-4 border-top border-light-subtle">
-          <div className="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-secondary">
-            <span>
-              {"\u00A9"} {new Date().getFullYear()} TiDeV {"\u00B7"} {t.footer.rights}
-            </span>
-            <span className="small">{t.footer.builtWith}</span>
-          </div>
-        </footer>
+          <ArrowUp size={18} />
+        </button>
       </div>
     </div>
   );
